@@ -1,0 +1,7 @@
+
+> template2-backend@1.0.0 start
+> node server.js
+
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+Server running on port 5001
+Error: ENOENT: no such file or directory, stat 'C:\Users\marina.stojanovic\OneDrive - Semos\Desktop\EPokana\Template2\Backend\dist\index.html'

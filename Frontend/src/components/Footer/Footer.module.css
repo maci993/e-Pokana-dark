@@ -1,0 +1,46 @@
+.footer {
+  background: var(--sage-dark);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 46px 20px 34px;
+  position: relative;
+}
+
+.names {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.toTop {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font-size: 1.1rem;
+  transition: background 0.3s ease;
+}
+
+.toTop:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+  .toTop {
+    position: static;
+    transform: none;
+    margin: 18px auto 0;
+  }
+}

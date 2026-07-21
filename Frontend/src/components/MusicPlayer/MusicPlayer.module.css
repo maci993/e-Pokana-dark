@@ -1,0 +1,49 @@
+.musicButton {
+  position: fixed;
+  bottom: 26px;
+  left: 26px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: var(--sage-dark);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  box-shadow: 0 10px 26px rgba(70, 87, 63, 0.4);
+}
+
+.ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px dashed var(--terracotta);
+  opacity: 0;
+}
+
+.spinning {
+  opacity: 1;
+  animation: spin 6s linear infinite;
+}
+
+.note {
+  font-size: 1.3rem;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .musicButton {
+    bottom: 18px;
+    left: 18px;
+    width: 46px;
+    height: 46px;
+  }
+}

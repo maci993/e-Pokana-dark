@@ -1,0 +1,96 @@
+.countdownWrapper {
+  background: var(--sage-dark);
+  color: #fff;
+  text-align: center;
+}
+
+.heading .sectionTitle {
+  color: #fff;
+}
+
+.heading {
+  margin-bottom: 60px;
+}
+
+.rings {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+
+.ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ringTrack {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: conic-gradient(var(--terracotta) var(--pct), rgba(255, 255, 255, 0.18) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.6s linear;
+}
+
+.ringBig .ringTrack {
+  width: 140px;
+  height: 140px;
+  background: conic-gradient(var(--gold) var(--pct), rgba(255, 255, 255, 0.18) 0);
+}
+
+.ringInner {
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.ringBig .value {
+  font-size: 2.5rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 700px) {
+  .rings {
+    gap: 20px;
+  }
+
+  .ringTrack {
+    width: 84px;
+    height: 84px;
+  }
+
+  .ringBig .ringTrack {
+    width: 104px;
+    height: 104px;
+  }
+
+  .value {
+    font-size: 1.5rem;
+  }
+
+  .ringBig .value {
+    font-size: 1.9rem;
+  }
+}

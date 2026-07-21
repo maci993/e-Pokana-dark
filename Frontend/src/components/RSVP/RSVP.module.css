@@ -1,0 +1,157 @@
+.rsvp {
+  background: var(--cream-alt);
+}
+
+.inner {
+  max-width: 640px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.sub {
+  color: var(--text-light);
+  margin-top: 12px;
+}
+
+.form {
+  background: #fff;
+  padding: 44px;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(70, 87, 63, 0.12);
+}
+
+.attendance {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.attBtn {
+  flex: 1;
+  min-width: 200px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid var(--cream-alt);
+  background: var(--cream);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.attActive {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: #fff;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 16px 14px 8px;
+  border: none;
+  border-bottom: 2px solid #e4dccc;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--sage);
+}
+
+.field label {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  color: var(--text-light);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  top: -6px;
+  font-size: 0.75rem;
+  color: var(--sage);
+}
+
+.submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 40px;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-top: 6px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.submit:hover {
+  background: var(--sage-dark);
+  transform: translateY(-2px);
+}
+
+.status {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--sage-dark);
+  font-weight: 500;
+}
+
+.uploadNote {
+  text-align: center;
+  margin-top: 34px;
+}
+
+.uploadNote p {
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.uploadLink {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid var(--sage);
+  color: var(--sage-dark);
+  border-radius: 30px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.uploadLink:hover {
+  background: var(--sage);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .form {
+    padding: 30px 22px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
