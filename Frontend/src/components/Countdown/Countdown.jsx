@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import GoldDust from "../GoldDust/GoldDust.jsx";
 import classes from "./Countdown.module.css";
 
 const weddingDate = new Date("2026-09-12T15:00:00");
@@ -17,23 +18,7 @@ const calculate = () => {
   };
 };
 
-function Ring({ value, max, label, big }) {
-  const pct = Math.min(100, (value / max) * 100);
-
-  return (
-    <div className={`${classes.ring} ${big ? classes.ringBig : ""}`}>
-      <div
-        className={classes.ringTrack}
-        style={{ "--pct": `${pct}%` }}
-      >
-        <div className={classes.ringInner}>
-          <span className={classes.value}>{value}</span>
-        </div>
-      </div>
-      <span className={classes.label}>{label}</span>
-    </div>
-  );
-}
+const pad = (n) => String(n).padStart(2, "0");
 
 function Countdown() {
   const [time, setTime] = useState(calculate());
@@ -43,19 +28,32 @@ function Countdown() {
     return () => clearInterval(timer);
   }, []);
 
+  const items = [
+    { value: time.days, label: "Дена" },
+    { value: time.hours, label: "Часа" },
+    { value: time.minutes, label: "Минути" },
+    { value: time.seconds, label: "Секунди" },
+  ];
+
   return (
     <section id="countdown" className={`section ${classes.countdownWrapper}`}>
+      <div className={classes.backdrop} />
+      <GoldDust count={16} />
+
       <div className="container">
         <div className={classes.heading} data-reveal>
           <span className="sectionLabel">Останува уште</span>
-          <h2 className="sectionTitle">Го одбројуваме нашиот ден</h2>
         </div>
 
-        <div className={classes.rings} data-reveal data-reveal-delay="1">
-          <Ring value={time.days} max={100} label="Дена" big />
-          <Ring value={time.hours} max={24} label="Часа" />
-          <Ring value={time.minutes} max={60} label="Минути" />
-          <Ring value={time.seconds} max={60} label="Секунди" />
+        <div className={classes.cards} data-reveal data-reveal-delay="1">
+          {items.map((item) => (
+            <div className={classes.card} key={item.label}>
+              <span className={classes.num} key={item.value}>
+                {pad(item.value)}
+              </span>
+              <span className={classes.label}>{item.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import classes from "./Details.module.css";
 
 const tabs = [
@@ -25,6 +25,19 @@ const tabs = [
 const Details = () => {
   const [active, setActive] = useState("ceremony");
   const current = tabs.find((t) => t.key === active);
+  const cardRef = useRef(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: x * -6, y: y * 6 });
+  };
+
+  const resetTilt = () => setTilt({ x: 0, y: 0 });
 
   return (
     <section id="details" className={`section ${classes.details}`}>
@@ -46,9 +59,17 @@ const Details = () => {
           ))}
         </div>
 
-        <div className={classes.card} data-reveal data-reveal-delay="2">
+        <div
+          className={classes.card}
+          data-reveal
+          data-reveal-delay="2"
+          ref={cardRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={resetTilt}
+          style={{ transform: `rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)` }}
+        >
           <div className={classes.cardImage}>
-            <img src={current.image} alt={current.title} />
+            <img src={current.image} alt={current.title} className="bwPhoto" />
             <span className={classes.time}>{current.time}</span>
           </div>
           <div className={classes.cardBody}>

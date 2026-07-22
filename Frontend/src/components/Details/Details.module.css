@@ -1,5 +1,5 @@
 .details {
-  background: var(--cream-alt);
+  background: var(--bg);
   text-align: center;
 }
 
@@ -10,10 +10,11 @@
 .tabs {
   display: inline-flex;
   gap: 8px;
-  background: #fff;
+  background: var(--bg-panel);
   padding: 6px;
   border-radius: 40px;
-  box-shadow: 0 6px 20px rgba(70, 87, 63, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--line);
   margin-bottom: 46px;
 }
 
@@ -29,18 +30,20 @@
 }
 
 .tabActive {
-  background: var(--sage);
-  color: #fff;
+  background: var(--gold);
+  color: var(--bg);
 }
 
 .card {
   max-width: 640px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--bg-panel);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 24px 50px rgba(70, 87, 63, 0.15);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line);
   text-align: left;
+  transition: transform 0.15s ease-out;
+  transform-style: preserve-3d;
 }
 
 .cardImage {
@@ -59,11 +62,12 @@
   bottom: 16px;
   left: 16px;
   background: var(--gold);
-  color: #fff;
+  color: var(--bg);
   padding: 8px 18px;
   border-radius: 30px;
   font-size: 0.95rem;
   letter-spacing: 1px;
+  font-weight: 500;
 }
 
 .cardBody {
@@ -72,7 +76,7 @@
 
 .cardBody h3 {
   font-family: var(--font-serif);
-  color: var(--sage-dark);
+  color: var(--text);
   font-size: 1.4rem;
   margin-bottom: 8px;
 }
@@ -83,13 +87,19 @@
 }
 
 .mapLink {
-  color: var(--terracotta);
+  color: var(--gold);
   font-weight: 500;
-  border-bottom: 1px solid var(--terracotta);
+  border-bottom: 1px solid var(--gold);
   padding-bottom: 2px;
   transition: opacity 0.3s ease;
 }
 
 .mapLink:hover {
   opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+  .card {
+    transform: none !important;
+  }
 }

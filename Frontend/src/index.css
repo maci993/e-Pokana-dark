@@ -10,9 +10,31 @@ html {
 
 body {
   font-family: "Jost", sans-serif;
-  color: #3a3a34;
-  background: #fbf7f1;
+  color: #f3ecdf;
+  background: #221f25;
   overflow-x: hidden;
+}
+
+::selection {
+  background: #c9a96a;
+  color: #221f25;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #221f25;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3340;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a96a;
 }
 
 a {

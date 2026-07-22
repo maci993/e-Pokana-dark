@@ -1,51 +1,131 @@
 .rsvp {
-  background: var(--cream-alt);
+  background: var(--bg);
+  position: relative;
+}
+
+.rsvp::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .inner {
-  max-width: 640px;
+  max-width: 560px;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: 46px;
+  margin-bottom: 50px;
 }
 
 .sub {
   color: var(--text-light);
   margin-top: 12px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
 }
 
 .form {
-  background: #fff;
-  padding: 44px;
-  border-radius: 18px;
-  box-shadow: 0 24px 50px rgba(70, 87, 63, 0.12);
+  position: relative;
+  padding: 54px 40px;
+}
+
+.cornerTl,
+.cornerTr,
+.cornerBl,
+.cornerBr {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--gold);
+  opacity: 0.8;
+}
+
+.cornerTl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.cornerTr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.cornerBl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.cornerBr {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
 }
 
 .attendance {
   display: flex;
   gap: 14px;
-  margin-bottom: 30px;
+  margin-bottom: 40px;
   flex-wrap: wrap;
 }
 
 .attBtn {
+  position: relative;
   flex: 1;
   min-width: 200px;
-  padding: 16px;
-  border-radius: 12px;
-  border: 2px solid var(--cream-alt);
-  background: var(--cream);
-  color: var(--text);
-  font-size: 0.95rem;
-  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease, transform 0.15s ease;
 }
 
-.attActive {
-  border-color: var(--sage);
-  background: var(--sage);
-  color: #fff;
+.attBtn:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.attBtn:active {
+  transform: scale(0.97);
+}
+
+.attActive,
+.attActive:hover {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.check {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.checkVisible {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .row {
@@ -56,34 +136,62 @@
 
 .field {
   position: relative;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .field input,
 .field textarea {
   width: 100%;
-  padding: 16px 14px 8px;
+  padding: 14px 4px 10px;
   border: none;
-  border-bottom: 2px solid #e4dccc;
+  border-bottom: 1px solid var(--line);
   background: transparent;
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
   resize: vertical;
+  transition: border-color 0.3s ease;
 }
 
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  border-color: var(--sage);
+}
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+  box-shadow: 0 0 0 1000px var(--bg) inset;
+  transition: background-color 9999s ease-in-out 0s;
+  caret-color: var(--text);
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold-dim);
+  transition: width 0.35s ease;
+}
+
+.field:focus-within::after {
+  width: 100%;
 }
 
 .field label {
   position: absolute;
-  left: 14px;
-  top: 16px;
+  left: 4px;
+  top: 14px;
   color: var(--text-light);
-  font-size: 1rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
   pointer-events: none;
   transition: all 0.2s ease;
 }
@@ -92,34 +200,61 @@
 .field input:not(:placeholder-shown) + label,
 .field textarea:focus + label,
 .field textarea:not(:placeholder-shown) + label {
-  top: -6px;
-  font-size: 0.75rem;
-  color: var(--sage);
+  top: -10px;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .submit {
+  position: relative;
+  display: block;
   width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 40px;
-  background: var(--terracotta);
-  color: #fff;
-  font-size: 1rem;
-  letter-spacing: 1px;
-  margin-top: 6px;
-  transition: background 0.3s ease, transform 0.3s ease;
+  padding: 17px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gold-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  overflow: hidden;
+  transition: color 0.4s ease;
+}
+
+.submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: 0;
+}
+
+.submit span {
+  position: relative;
+  z-index: 1;
 }
 
 .submit:hover {
-  background: var(--sage-dark);
-  transform: translateY(-2px);
+  color: var(--bg);
+}
+
+.submit:hover::before {
+  transform: scaleX(1);
 }
 
 .status {
   text-align: center;
-  margin-top: 16px;
-  color: var(--sage-dark);
+  margin-top: 20px;
+  color: var(--gold-soft);
   font-weight: 500;
+  font-size: 0.9rem;
 }
 
 .uploadNote {
@@ -135,20 +270,20 @@
 .uploadLink {
   display: inline-block;
   padding: 12px 28px;
-  border: 2px solid var(--sage);
-  color: var(--sage-dark);
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
   border-radius: 30px;
   transition: background 0.3s ease, color 0.3s ease;
 }
 
 .uploadLink:hover {
-  background: var(--sage);
-  color: #fff;
+  background: var(--gold);
+  color: var(--bg);
 }
 
 @media (max-width: 600px) {
   .form {
-    padding: 30px 22px;
+    padding: 34px 0;
   }
 
   .row {

@@ -1,12 +1,15 @@
 :root {
-  --sage: #6b7f63;
-  --sage-dark: #46573f;
-  --terracotta: #c98a6b;
-  --gold: #b08d57;
-  --cream: #fbf7f1;
-  --cream-alt: #f2ebdd;
-  --text: #3a3a34;
-  --text-light: #74705f;
+  --bg: #221f25;
+  --bg-alt: #2a262d;
+  --bg-panel: #322d35;
+  --bg-panel-2: #3a343d;
+  --gold: #c9a96a;
+  --gold-soft: #e8d3a3;
+  --gold-dim: rgba(201, 169, 106, 0.35);
+  --ember: #b5654a;
+  --text: #f3ecdf;
+  --text-light: #b3aa9d;
+  --line: rgba(201, 169, 106, 0.2);
   --font-script: "Dancing Script", cursive;
   --font-serif: "Playfair Display", serif;
   --font-body: "Jost", sans-serif;
@@ -28,7 +31,7 @@
   display: inline-block;
   font-family: var(--font-script);
   font-size: 1.8rem;
-  color: var(--terracotta);
+  color: var(--gold);
   margin-bottom: 6px;
 }
 
@@ -36,40 +39,52 @@
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
-  color: var(--sage-dark);
+  color: var(--text);
   letter-spacing: 0.5px;
 }
 
 .divider {
   width: 70px;
-  height: 2px;
-  background: var(--terracotta);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
   margin: 22px auto;
   position: relative;
 }
 
 .divider::before {
-  content: "❦";
+  content: "❖";
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--cream);
+  background: var(--bg);
   padding: 0 12px;
-  color: var(--terracotta);
-  font-size: 1.1rem;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* Shared elegant black & white photo treatment */
+.bwPhoto {
+  filter: grayscale(1) contrast(1.08) brightness(1.04);
+  transition: filter 0.6s ease;
+}
+
+.bwPhoto:hover {
+  filter: grayscale(0.7) contrast(1.1) brightness(1.06);
 }
 
 /* Scroll reveal */
 [data-reveal] {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  filter: blur(4px);
+  transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
 }
 
 [data-reveal].in-view {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
 }
 
 [data-reveal="fade"] {

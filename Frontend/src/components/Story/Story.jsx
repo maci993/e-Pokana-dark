@@ -5,7 +5,7 @@ const Story = () => {
     <section id="story" className={`section ${classes.story}`}>
       <div className={`container ${classes.grid}`}>
         <div className={classes.imageWrap} data-reveal>
-          <img src="/gallery-3.jpg" alt="Ана и Стефан" />
+          <img src="/gallery-3.jpg" alt="Ана и Стефан" className="bwPhoto" />
           <div className={classes.frameAccent} />
         </div>
 

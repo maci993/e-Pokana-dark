@@ -5,21 +5,21 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: none;
-  background: var(--sage-dark);
-  color: #fff;
+  border: 1px solid var(--gold-dim);
+  background: var(--bg-panel);
+  color: var(--gold-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 200;
-  box-shadow: 0 10px 26px rgba(70, 87, 63, 0.4);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
 }
 
 .ring {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px dashed var(--terracotta);
+  border: 2px dashed var(--gold);
   opacity: 0;
 }
 

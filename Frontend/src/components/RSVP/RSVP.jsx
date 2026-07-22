@@ -61,20 +61,27 @@ const RSVP = () => {
         </div>
 
         <form className={classes.form} onSubmit={handleSubmit} data-reveal data-reveal-delay="1">
+          <span className={classes.cornerTl} />
+          <span className={classes.cornerTr} />
+          <span className={classes.cornerBl} />
+          <span className={classes.cornerBr} />
+
           <div className={classes.attendance}>
             <button
               type="button"
               className={`${classes.attBtn} ${formData.attendance === "yes" ? classes.attActive : ""}`}
               onClick={() => handleAttendance("yes")}
             >
-              Со задоволство доаѓам
+              <span>Со задоволство доаѓам</span>
+              <span className={`${classes.check} ${formData.attendance === "yes" ? classes.checkVisible : ""}`}>✓</span>
             </button>
             <button
               type="button"
               className={`${classes.attBtn} ${formData.attendance === "no" ? classes.attActive : ""}`}
               onClick={() => handleAttendance("no")}
             >
-              За жал, не можам
+              <span>За жал, не можам</span>
+              <span className={`${classes.check} ${formData.attendance === "no" ? classes.checkVisible : ""}`}>✓</span>
             </button>
           </div>
 
@@ -128,7 +135,7 @@ const RSVP = () => {
           </div>
 
           <button type="submit" className={classes.submit}>
-            Испрати потврда
+            <span>Испрати потврда</span>
           </button>
 
           {status && <p className={classes.status}>{status}</p>}
