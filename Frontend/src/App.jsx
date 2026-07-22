@@ -10,25 +10,25 @@ import Gallery from "./components/Gallery/Gallery.jsx";
 import RSVP from "./components/RSVP/RSVP.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 import MusicPlayer from "./components/MusicPlayer/MusicPlayer.jsx";
-import PhotoUpload from "./pages/PhotoUpload/PhotoUpload.jsx";
+// import PhotoUpload from "./pages/PhotoUpload/PhotoUpload.jsx";
 
 function App() {
-  const [showUpload, setShowUpload] = useState(false);
+  // const [showUpload, setShowUpload] = useState(false);
 
-  useEffect(() => {
-    const pathname = window.location.pathname;
-    const hash = window.location.hash;
+  // useEffect(() => {
+  //   const pathname = window.location.pathname;
+  //   const hash = window.location.hash;
 
-    if (pathname === "/upload" || pathname.includes("upload") || hash.includes("upload")) {
-      setShowUpload(true);
-    }
-  }, []);
+  //   if (pathname === "/upload" || pathname.includes("upload") || hash.includes("upload")) {
+  //     setShowUpload(true);
+  //   }
+  // }, []);
 
   useScrollReveal();
 
-  if (showUpload) {
-    return <PhotoUpload />;
-  }
+  // if (showUpload) {
+  //   return <PhotoUpload />;
+  // }
 
   return (
     <>

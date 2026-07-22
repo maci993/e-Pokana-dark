@@ -1,4 +1,4 @@
-.section {
+/* .section {
   position: relative;
   background-image: url("/reception.jpg");
   background-position: center;
@@ -440,4 +440,4 @@
 @media (max-width: 768px) {
   .section { padding: 40px 15px 60px; }
   .uploadCard { padding: 24px 20px; }
-}
+} */

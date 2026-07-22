@@ -13,7 +13,7 @@ const tabs = [
   },
   {
     key: "reception",
-    label: "Свадбено веселје",
+    label: "Свадбена прослава",
     time: "17:00ч",
     title: "Ресторан Александрија",
     address: "бул. Илинден бб, Скопје",
@@ -60,7 +60,7 @@ const Details = () => {
               rel="noopener noreferrer"
               className={classes.mapLink}
             >
-              Погледај на мапа →
+              Погледни на мапа →
             </a>
           </div>
         </div>

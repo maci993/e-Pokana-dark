@@ -84,7 +84,7 @@
   position: relative;
   width: min(100%, 420px);
   aspect-ratio: 3 / 4;
-  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+  border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 30px 60px rgba(70, 87, 63, 0.25);
   border: 8px solid #fff;

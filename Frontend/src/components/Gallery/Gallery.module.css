@@ -21,11 +21,6 @@
   cursor: pointer;
 }
 
-.item:nth-child(3n+1) {
-  aspect-ratio: 1 / 1.3;
-  grid-row: span 1;
-}
-
 .item img {
   width: 100%;
   height: 100%;

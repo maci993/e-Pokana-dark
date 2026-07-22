@@ -47,7 +47,7 @@ function Countdown() {
     <section id="countdown" className={`section ${classes.countdownWrapper}`}>
       <div className="container">
         <div className={classes.heading} data-reveal>
-          <span className="sectionLabel">Уште малку</span>
+          <span className="sectionLabel">Останува уште</span>
           <h2 className="sectionTitle">Го одбројуваме нашиот ден</h2>
         </div>
 

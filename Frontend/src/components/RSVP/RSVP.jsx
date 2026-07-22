@@ -134,12 +134,12 @@ const RSVP = () => {
           {status && <p className={classes.status}>{status}</p>}
         </form>
 
-        <div className={classes.uploadNote} data-reveal data-reveal-delay="2">
+        {/* <div className={classes.uploadNote} data-reveal data-reveal-delay="2">
           <p>Споделете фотографии од нашата свадба</p>
           <a href="/upload" className={classes.uploadLink}>
             📸 Прикачи фотографии
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );
