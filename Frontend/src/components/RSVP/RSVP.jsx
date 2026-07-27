@@ -69,7 +69,7 @@ const RSVP = () => {
           <div className={classes.attendance}>
             <button
               type="button"
-              className={`${classes.attBtn} ${formData.attendance === "yes" ? classes.attActive : ""}`}
+              className={`${classes.attBtn} cutCorner ${formData.attendance === "yes" ? classes.attActive : ""}`}
               onClick={() => handleAttendance("yes")}
             >
               <span>Со задоволство доаѓам</span>
@@ -77,7 +77,7 @@ const RSVP = () => {
             </button>
             <button
               type="button"
-              className={`${classes.attBtn} ${formData.attendance === "no" ? classes.attActive : ""}`}
+              className={`${classes.attBtn} cutCorner ${formData.attendance === "no" ? classes.attActive : ""}`}
               onClick={() => handleAttendance("no")}
             >
               <span>За жал, не можам</span>
@@ -134,7 +134,7 @@ const RSVP = () => {
             <label>Порака за младенците (опционално)</label>
           </div>
 
-          <button type="submit" className={classes.submit}>
+          <button type="submit" className={`${classes.submit} cutCorner`}>
             <span>Испрати потврда</span>
           </button>
 

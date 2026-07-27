@@ -14,11 +14,11 @@ const tabs = [
   {
     key: "reception",
     label: "Свадбена прослава",
-    time: "17:00ч",
-    title: "Ресторан Александрија",
-    address: "бул. Илинден бб, Скопје",
+    time: "19:00ч",
+    title: "Ресторан Ragusa Rooftop Скопје",
+    address: "Ул. Св. Кирил и Методиј бр.1/1, Скопје, Македонија",
     image: "/reception.jpg",
-    mapQuery: "Ресторан Александрија Скопје",
+    mapQuery: "Ресторан Ragusa Rooftop Скопје",
   },
 ];
 
@@ -51,7 +51,7 @@ const Details = () => {
           {tabs.map((tab) => (
             <button
               key={tab.key}
-              className={`${classes.tab} ${active === tab.key ? classes.tabActive : ""}`}
+              className={`${classes.tab} cutCorner ${active === tab.key ? classes.tabActive : ""}`}
               onClick={() => setActive(tab.key)}
             >
               {tab.label}

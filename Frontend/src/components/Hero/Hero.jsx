@@ -52,7 +52,7 @@ const Hero = () => {
           Се венчаваме
         </p>
         <h1 className={classes.names} data-reveal data-reveal-delay="1">
-          Ана <span>&amp;</span> Стефан
+          Мила <span>&amp;</span> Јован
         </h1>
         <div className={classes.rule} data-reveal data-reveal-delay="2" />
         <p className={classes.date} data-reveal data-reveal-delay="2">

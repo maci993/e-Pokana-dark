@@ -63,6 +63,13 @@
   font-size: 1rem;
 }
 
+/* Shared cut-corner "button mask" — a faceted top-right clip applied to
+   every rectangular button on the site, for one consistent brand shape. */
+.cutCorner {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  border-radius: 0 !important;
+}
+
 /* Shared elegant black & white photo treatment */
 .bwPhoto {
   filter: grayscale(1) contrast(1.08) brightness(1.04);

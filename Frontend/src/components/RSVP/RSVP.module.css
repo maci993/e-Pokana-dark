@@ -90,7 +90,6 @@
   justify-content: center;
   gap: 8px;
   padding: 15px;
-  border-radius: 30px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--text-light);
@@ -213,7 +212,6 @@
   width: 100%;
   padding: 17px;
   border: 1px solid var(--gold);
-  border-radius: 2px;
   background: transparent;
   color: var(--gold-soft);
   font-size: 0.85rem;
